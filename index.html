@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chad Monette – Contact Card</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- QRCode.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+    :root {
+        --navy: #0b1b3b;
+        --gold: #d4af37;
+        --bg: #f5f5f5;
+        --text: #111;
+    }
+
+    body {
+        background: var(--bg);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        font-family: system-ui, sans-serif;
+        padding: 20px;
+    }
+
+    .card {
+        width: 420px;
+        background: #fff;
+        border-radius: 16px;
+        border: 2px solid var(--navy);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        overflow: hidden;
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, var(--navy), #020824);
+        padding: 20px 24px;
+        color: white;
+        border-bottom: 3px solid var(--gold);
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .logo {
+        width: 52px;
+        height: 52px;
+        border-radius: 8px;
+        background: rgba(255,255,255,0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border: 1px solid var(--gold);
+    }
+
+    .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .header-text {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .name {
+        font-size: 1.6rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+    }
+
+    .company {
+        margin-top: 4px;
+        font-size: 0.95rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #f0e6c8;
+    }
+
+    .card-body {
+        padding: 20px 24px;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 16px;
+    }
+
+    .info-block h2 {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: var(--navy);
+        margin-bottom: 8px;
+    }
+
+    .info-line {
+        margin-bottom: 6px;
+        font-size: 0.95rem;
+    }
+
+    .label {
+        font-weight: 600;
+        color: var(--navy);
+    }
+
+    .qr-block {
+        text-align: center;
+        border-left: 1px solid #ddd;
+        padding-left: 12px;
+    }
+
+    #qrcode {
+        margin: 0 auto;
+        padding: 6px;
+        border: 2px solid var(--gold);
+        border-radius: 8px;
+        background: white;
+        width: fit-content;
+    }
+
+    .download-btn {
+        margin-top: 10px;
+        padding: 8px 14px;
+        background: var(--navy);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.85rem;
+    }
+
+    .download-btn:hover {
+        background: #112a5c;
+    }
+
+    .card-footer {
+        padding: 12px 24px;
+        border-top: 1px solid #ddd;
+        font-size: 0.8rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #555;
+    }
+
+    .accent-bar {
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(90deg, var(--gold), var(--navy));
+        border-radius: 999px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="card-header">
+        
+        <!-- LOGO SLOT -->
+        <div class="logo">
+            <img src="logo.png" alt="CM Logo">
+        </div>
+
+        <div class="header-text">
+            <div class="name">Chad Monette</div>
+            <div class="company">Cesapheus Corporation, LLC</div>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <div class="info-block">
+            <h2>Contact</h2>
+
+            <div class="info-line"><span class="label">Phone:</span> 931-322-3702</div>
+            <div class="info-line"><span class="label">Address:</span> 104 Watts Court</div>
+            <div class="info-line">Clarksville, TN 37043</div>
+            <div class="info-line" style="margin-top:10px;">
+                <span class="label">Company:</span> Cesapheus Corporation, LLC
+            </div>
+        </div>
+
+        <div class="qr-block">
+            <h3 style="color:var(--navy); font-size:0.8rem; text-transform:uppercase; letter-spacing:0.15em;">Scan to Save</h3>
+            <div id="qrcode"></div>
+            <button class="download-btn" onclick="downloadVCard()">Download Contact</button>
+        </div>
+    </div>
+
+    <div class="card-footer">
+        <span>Digital contact card</span>
+        <span class="accent-bar"></span>
+    </div>
+</div>
+
+<script>
+    // Build vCard
+    const vCardData =
+`BEGIN:VCARD
+VERSION:3.0
+N:Monette;Chad
+FN:Chad Monette
+ORG:Cesapheus Corporation, LLC
+TEL;TYPE=CELL,VOICE:9313223702
+ADR;TYPE=WORK:;;104 Watts Court;Clarksville;TN;37043;USA
+END:VCARD`;
+
+    // Generate QR Code
+    new QRCode(document.getElementById("qrcode"), {
+        text: vCardData,
+        width: 150,
+        height: 150,
+        colorDark: "#0b1b3b",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+    });
+
+    // Download vCard
+    function downloadVCard() {
+        const blob = new Blob([vCardData], { type: "text/vcard" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Chad_Monette.vcf";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+</script>
+
+</body>
+</html>
